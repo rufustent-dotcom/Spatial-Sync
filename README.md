@@ -1,2 +1,3 @@
 # Spatial-Sync
 Spatial-Sync is a real-time spatial synchronization platform designed to keep location-aware data, objects, and state consistent across distributed systems, devices, and users
+Whether powering digital twins, collaborative 3D environments, robotics, IoT deployments, geospatial applications, or mixed reality experiences, Spatial-Sync provides a unified framework for synchronizing entities that exist in physical or virtual space.
