@@ -42,9 +42,10 @@ function saveRoom() {
     localStorage.setItem(roomStorageKey(room), JSON.stringify(objects));
   } catch (error) {
     announce("Could not save this room. Check available browser storage.");
-    return;
+    return false;
   }
   if (channel) channel.postMessage({ objects });
+  return true;
 }
 
 function setRoom(nextRoom) {
@@ -137,9 +138,9 @@ function render() {
     remove.textContent = "×";
     remove.addEventListener("click", () => {
       objects = objects.filter((candidate) => candidate.id !== item.id);
-      saveRoom();
+      const saved = saveRoom();
       render();
-      announce(`${item.name} removed.`);
+      if (saved) announce(`${item.name} removed.`);
     });
     row.append(marker, name, position, remove);
     objectList.append(row);
@@ -167,9 +168,9 @@ function addObject(name, point) {
   objects.push(item);
   nextObjectName = "";
   objectName.value = "";
-  saveRoom();
+  const saved = saveRoom();
   render();
-  announce(`${item.name} added to ${room}.`);
+  if (saved) announce(`${item.name} added to ${room}.`);
 }
 
 document.querySelector("#add-form").addEventListener("submit", (event) => {
@@ -211,9 +212,9 @@ map.addEventListener("pointermove", (event) => {
 function finishDrag() {
   if (!draggingId) return;
   if (dragMoved) {
-    saveRoom();
+    const saved = saveRoom();
     render();
-    announce("Object position updated.");
+    if (saved) announce("Object position updated.");
   }
   draggingId = null;
 }
@@ -231,10 +232,10 @@ map.addEventListener("keydown", (event) => {
   if (event.key === "ArrowDown") item.y = Math.min(100, item.y + step);
   if (event.key === "ArrowLeft") item.x = Math.max(0, item.x - step);
   if (event.key === "ArrowRight") item.x = Math.min(100, item.x + step);
-  saveRoom();
+  const saved = saveRoom();
   render();
   layer.querySelector(`[data-id="${CSS.escape(item.id)}"]`)?.focus();
-  announce(`${item.name} moved to ${Math.round(item.x)}, ${Math.round(item.y)}.`);
+  if (saved) announce(`${item.name} moved to ${Math.round(item.x)}, ${Math.round(item.y)}.`);
 });
 
 roomInput.addEventListener("change", () => setRoom(roomInput.value));
@@ -266,9 +267,9 @@ importFile.addEventListener("change", async () => {
     const data = JSON.parse(await file.text());
     if (!validObjects(data.objects)) throw new Error("The file does not contain a valid room.");
     objects = data.objects.map((item) => ({ ...item, id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}` }));
-    saveRoom();
+    const saved = saveRoom();
     render();
-    announce(`Imported ${objects.length} objects into ${room}.`);
+    if (saved) announce(`Imported ${objects.length} objects into ${room}.`);
   } catch (error) {
     announce(error instanceof SyntaxError ? "Import failed: the file is not valid JSON." : error.message);
   }
