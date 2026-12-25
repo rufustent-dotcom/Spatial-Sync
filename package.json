@@ -12,6 +12,8 @@
     "vite": "^6.4.6"
   },
   "scripts": {
-    "dev": "vite"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   }
 }
