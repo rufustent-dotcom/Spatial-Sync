@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@react-three/postprocessing": "^3.2.2",
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0",
+    "websocket-driver": "^0.8.3",
+    "ws": "^8.23.4"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^1.2.0",
+    "vite": "^6.4.6"
+  },
+  "scripts": {
+    "dev": "vite"
+  }
+}
