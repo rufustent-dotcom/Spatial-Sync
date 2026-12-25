@@ -1,0 +1,18 @@
+{
+  "name": "Spatial Sync",
+  "short_name": "Spatial Sync",
+  "description": "Place and organize spatial objects on an offline-ready map.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1112",
+  "theme_color": "#10191b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

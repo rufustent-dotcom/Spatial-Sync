@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10191b">
+    <meta name="description" content="Place and organize spatial objects on an offline-ready map.">
+    <title>Spatial Sync — Spatial board</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Spatial Sync home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>spatial<span class="brand-light">sync</span></span>
+        </a>
+        <div class="topbar-actions">
+          <span id="connection-status" class="status"><span class="status-dot"></span> Local room</span>
+          <button id="install-button" class="button button-quiet" type="button" hidden>Install app</button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">YOUR SPACE, IN SYNC</p>
+        <h1>Make space for <span>what matters.</span></h1>
+        <p class="intro-copy">Place objects on a shared canvas. Your room saves on this device and updates across your open tabs.</p>
+      </section>
+
+      <section class="workspace" aria-label="Spatial board">
+        <div class="board-panel">
+          <div class="board-toolbar">
+            <div class="room-control">
+              <label for="room-name">ROOM</label>
+              <input id="room-name" type="text" maxlength="40" value="studio" autocomplete="off" aria-label="Room name">
+            </div>
+            <div class="toolbar-actions">
+              <button id="export-button" class="button button-quiet" type="button">Export</button>
+              <button id="import-button" class="button button-quiet" type="button">Import</button>
+              <input id="import-file" type="file" accept="application/json,.json" hidden>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <svg id="map" class="map" viewBox="0 0 1000 620" role="application" aria-label="Spatial map. Click to place an object; drag objects to move them.">
+              <defs>
+                <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+                  <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#223133" stroke-width="1"/>
+                </pattern>
+                <radialGradient id="map-glow">
+                  <stop offset="0%" stop-color="#153536"/>
+                  <stop offset="100%" stop-color="#10191b"/>
+                </radialGradient>
+              </defs>
+              <rect width="1000" height="620" fill="url(#map-glow)"/>
+              <rect width="1000" height="620" fill="url(#grid)"/>
+              <g id="objects-layer"></g>
+            </svg>
+            <div id="empty-hint" class="empty-hint" hidden>
+              <span class="empty-crosshair" aria-hidden="true">+</span>
+              <span>Click anywhere to place your first object</span>
+            </div>
+          </div>
+          <div class="map-footer">
+            <span><span class="legend-dot"></span> OBJECTS</span>
+            <span id="object-count">0 objects</span>
+            <span class="map-help">Click map to add · Drag to move</span>
+          </div>
+          <p id="announcement" class="visually-hidden" aria-live="polite"></p>
+        </div>
+
+        <aside class="sidebar" aria-label="Room objects">
+          <div class="sidebar-heading">
+            <div>
+              <p class="eyebrow">ROOM CONTENTS</p>
+              <h2>Objects <span id="sidebar-count" class="count-badge">0</span></h2>
+            </div>
+          </div>
+          <form id="add-form" class="add-form">
+            <label class="visually-hidden" for="object-name">New object name</label>
+            <input id="object-name" type="text" maxlength="50" placeholder="Name an object..." autocomplete="off">
+            <button class="add-button" type="submit" aria-label="Add object">+</button>
+          </form>
+          <p class="sidebar-hint">Add by name, then click the map to place it.</p>
+          <div id="object-list" class="object-list"></div>
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">↗</span>
+            <p><strong>Saved on this device</strong><br>Open this room in another tab to sync live. Export to share a backup.</p>
+          </div>
+        </aside>
+      </section>
+      <footer class="footer">
+        <span>MADE FOR THE SPACES BETWEEN</span>
+        <a href="https://github.com/rufustent-dotcom/Spatial-Sync">Open source · Apache 2.0</a>
+      </footer>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
